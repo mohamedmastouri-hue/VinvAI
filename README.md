@@ -306,6 +306,36 @@ Vinv indexes **the code** and generates — from your own run — **the traces**
 - Traces store bounded **summaries**, not raw values; sensitive parameter names (`password`, `token`, `api_key`, …) are redacted, never captured.
 - The only LLM Vinv talks to is the coding-agent CLI **you** configured, through its own auth.
 
+## FAQ
+
+**Do I need an account, a cloud, or API keys?**
+No. There's no Vinv account and no sign-in. The only LLM Vinv talks to is the
+coding-agent CLI *you* already configured, through its own auth — so no provider
+keys of ours, and nothing to pay us.
+
+**Does it send any telemetry?**
+None. No analytics, no usage pings, no crash reports. Per-repo state stays in
+`.vinv/`, per-machine state in `~/.vinv/`. See [Privacy](#privacy).
+
+**Which languages does it support?**
+Python backends get the full loop today (runtime tracing, exercising, verified
+fixes). Other stacks still get the semantic index, the Code Graph, and grounded
+Q&A — just no runtime evidence yet. TypeScript and Go are next.
+
+**Which editors and coding agents work?**
+Editors: VS Code, Cursor, Windsurf, VSCodium, Trae, VS Code Insiders. Agents it
+drives: Claude Code, Cursor CLI, Codex CLI, Gemini CLI, Copilot Chat, Windsurf
+Cascade. See [Works with your agent](#works-with-your-agent).
+
+**What happens on first run, and how long does it take?**
+The extension installs in one click; on first run it builds the engines
+(compiles the Rust index, fetches a one-time ~500 MB local embedding model) —
+about four minutes. You need [uv](https://docs.astral.sh/uv/) and
+[Rust](https://rustup.rs). First trace lands about a minute after that.
+
+**Is it really free and open source?**
+Yes — [Apache 2.0](LICENSE), every engine builds from source in this repo.
+
 ## Contributing & license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) — `uv sync`, `cargo build` in `index/`, `npm install && npm run check` in `extension/`, keep `tests/e2e/planted_bug_golden/run.py` green. Good first issues are labeled. By taking part you agree to our [Code of Conduct](CODE_OF_CONDUCT.md); to report a vulnerability, see [SECURITY.md](SECURITY.md). [Apache License 2.0](LICENSE) © 2026 VinvAI.
